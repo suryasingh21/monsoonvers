@@ -1,0 +1,89 @@
+{
+  "test_2000": {
+    "source": "WeatherBench2 (WB2) - 2000-01-01 to 2000-01-10",
+    "shape": [10, 6, 32, 36],
+    "channels": ["t2m", "tp", "u10", "v10", "msl", "tcwv"],
+    "grid": {"lat": [6.5, 37.5, 32], "lon": [65.5, 100.5, 36]},
+    "physical_ranges": {
+      "t2m": [247.05, 300.97],
+      "tp": [-0.00, 41.52],
+      "u10": [-8.49, 7.04],
+      "v10": [-8.86, 3.55],
+      "msl": [100482.08, 103816.27],
+      "tcwv": [0.46, 59.66]
+    },
+    "validation": {
+      "nan_count": 0,
+      "inf_count": 0,
+      "channel_order": "PASS",
+      "grid_match": "PASS",
+      "physical_units": "PASS",
+      "precipitation_issue": "MINOR_NEGATIVE (-0.000021 mm/day)"
+    }
+  },
+  "test_2023": {
+    "source": "ARCO-ERA5 - 2023-01-15",
+    "shape": [1, 6, 32, 36],
+    "channels": ["t2m", "tp", "u10", "v10", "msl", "tcwv"],
+    "grid": {"lat": [6.5, 37.5, 32], "lon": [65.5, 100.5, 36]},
+    "physical_ranges": {
+      "t2m": [243.25, 300.60],
+      "tp": [0.00, 8.46],
+      "u10": [-5.20, 6.31],
+      "v10": [-6.93, 4.03],
+      "msl": [100271.24, 104571.97],
+      "tcwv": [0.34, 52.98]
+    },
+    "validation": {
+      "nan_count": 0,
+      "inf_count": 0,
+      "channel_order": "PASS",
+      "grid_match": "PASS",
+      "physical_units": "PASS",
+      "precipitation_issue": "PASS"
+    }
+  },
+  "comparison_with_original_2005": {
+    "period": "Original: 2005-01-01 to 2021-12-31 (6209 days)",
+    "first_10_days": {
+      "original": {"t2m": [245.009, 300.826], "tp": [0.000, 35.595]},
+      "wb2_2000": {"t2m": [247.05, 300.97], "tp": [-0.00, 41.52]},
+      "difference": {"t2m": "+2.0K", "tp": "+6.4 mm/day max"}
+    },
+    "similarities": [
+      "Grid: 32×36 lat 6.5..37.5, lon 65.5..100.5 (exact match)",
+      "Channel order: t2m, tp, u10, v10, msl, tcwv (exact match)",
+      "Data type: float32 (exact match)",
+      "Physical units: all match contract units",
+      "Structure: [time, channel, lat, lon] (exact match)"
+    ],
+    "assessment": {
+      "differences_explanation": "WB2 is a different reanalysis version covering 2000-2023 vs original 2005-2021. Differences are expected due to:",
+      "points": [
+        "Different reanalysis data provider/version",
+        "Different time periods",
+        "Different processing pipelines",
+        "WB2 uses conservative ERA5 regridding"
+      ],
+      "recommendation": "DIFFERENCES ARE EXPECTED AND ACCEPTABLE"
+    }
+  },
+  "overall_compatibility": {
+    "status": "PASS - READY FOR FULL DOWNLOAD",
+    "passes": [
+      "Grid dimensions match",
+      "Channel order correct",
+      "Physical units compliant",
+      "Data types consistent",
+      "SSL certificate access verified",
+      "Chunked download strategy functional",
+      "Validation framework working",
+      "No critical validation failures"
+    ],
+    "issues": [
+      "Minor: WB2 test has -0.000021 mm/day negative precipitation (float32 rounding artifact)",
+      "Expected: WB2 vs original differences due to different reanalysis versions"
+    ],
+    "ready_for": "Full 2000-2023 WB2 download and 2023-2026 ARCO download"
+  }
+}

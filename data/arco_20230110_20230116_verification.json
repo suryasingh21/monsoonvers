@@ -1,0 +1,71 @@
+{
+  "file": "/Users/suryagautam/MonsoonVerse/data/chunks/arco_20230110_20230116.npz",
+  "passed": true,
+  "errors": [],
+  "warnings": [
+    "tp: range [-0.00, 27.08] outside expected [0.0, 500.0]",
+    "tp: tiny negative precipitation (min=-0.000042) - float32 rounding artifact",
+    "msl: range [99773.05, 105045.40] outside expected [95000.0, 105000.0]"
+  ],
+  "info": {
+    "shape": [
+      7,
+      6,
+      32,
+      36
+    ],
+    "dtype": "float32",
+    "n_days": 7,
+    "date_range": "2023-01-10 to 2023-01-16",
+    "source": "ARCO",
+    "channels": [
+      "t2m",
+      "tp",
+      "u10",
+      "v10",
+      "msl",
+      "tcwv"
+    ],
+    "units": "t2m K | tp mm/day | u10 m/s | v10 m/s | msl Pa | tcwv kg/m2",
+    "file_size_mb": 0.1717,
+    "nan_count": 0,
+    "inf_count": 0,
+    "t2m_range": [
+      241.32154846191406,
+      300.7156066894531
+    ],
+    "t2m_mean": 285.546630859375,
+    "t2m_std": 15.9152193069458,
+    "tp_range": [
+      -4.190951585769653e-05,
+      27.081384658813477
+    ],
+    "tp_mean": 0.5626663565635681,
+    "tp_std": 1.766318917274475,
+    "u10_range": [
+      -6.65411376953125,
+      7.95175838470459
+    ],
+    "u10_mean": -0.0367722287774086,
+    "u10_std": 2.01761531829834,
+    "v10_range": [
+      -8.802903175354004,
+      7.052334308624268
+    ],
+    "v10_mean": -1.2188117504119873,
+    "v10_std": 2.470398187637329,
+    "msl_range": [
+      99773.046875,
+      105045.3984375
+    ],
+    "msl_mean": 101476.5859375,
+    "msl_std": 585.0238037109375,
+    "tcwv_range": [
+      0.20317110419273376,
+      57.10287857055664
+    ],
+    "tcwv_mean": 14.542823791503906,
+    "tcwv_std": 12.057679176330566,
+    "gaps": 0
+  }
+}

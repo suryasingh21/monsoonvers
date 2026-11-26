@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+.env
+*.log
+
+# Large climate datasets
+*.nc
+*.npz
+*.zarr/
+data/chunks/
+
+# Temporary files
+.tmp/
