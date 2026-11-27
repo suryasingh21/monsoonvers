@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pkl
+
+# Environment
+.env
+.venv
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data files (large)
+*.npz
+*.nc
+*.h5
+*.hdf5
+*.parquet
+
+# Checkpoints and models
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Logs
+*.log
+*.pid
+
+# Verification/debug files
+*verification*.json
+*report*.json
+*test*.json
+stats.json
+
+# ARCO data files
+arco_*.npz
+wb2_*.npz
+test_*.npz
+extended_preprocessed_data.npz
+preprocessed_data.npz
+
+# Results
+results/
+
+# Download scripts
+download_era5.py
+preprocess_extended.py
+verify_downloads.py
+
+# Keep these tracked:
+# README.md
+# serve.py
+# train.py
+# evaluate.py
+# smoke_test_training.py
+# .gitignore
