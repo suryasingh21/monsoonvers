@@ -369,7 +369,7 @@ DASHBOARD_HTML = """
         .heatmap-container { position: relative; width: 100%; max-width: 600px; margin: 10px 0; }
         .heatmap-canvas { width: 100%; height: auto; border: 1px solid #ddd; border-radius: 4px; }
         .heatmap-labels { display: flex; justify-content: space-between; font-size: 11px; color: #666; margin-top: 5px; }
-        .colorbar { height: 20px; border-radius: 4px; margin-top: 5px; }
+        .colorbar { width: 100%; height: 20px; border-radius: 4px; margin-top: 5px; display: block; }
         .colorbar-labels { display: flex; justify-content: space-between; font-size: 11px; color: #666; margin-top: 2px; }
 
         /* Time series chart */
@@ -432,7 +432,7 @@ DASHBOARD_HTML = """
                 </div>
                 <div class="field-group">
                     <label>Perturbation</label>
-                    <select id="pert-type">
+                    <select id="pert_type">
                         <option value="none">None</option>
                         <option value="warm_ocean">Warm Ocean (+3K t2m, +15% tcwv Bay of Bengal)</option>
                         <option value="monsoon_stall">Monsoon Stall (-40% u10/v10 Arabian Sea)</option>
@@ -447,7 +447,7 @@ DASHBOARD_HTML = """
             </div>
 
             <button onclick="runSimulate()" id="simulate-btn">Run Single Simulation</button>
-            <button class="btn-secondary" onclick="runAllScenarios()">Run All Scenarios (Comparison)</button>
+            <button class="btn-secondary" onclick="runAllScenarios(event)">Run All Scenarios (Comparison)</button>
             <button class="btn-tertiary" onclick="clearResults()">Clear Results</button>
         </div>
 
@@ -457,11 +457,11 @@ DASHBOARD_HTML = """
 
             <!-- Tabs for different views -->
             <div class="tabs" id="results-tabs">
-                <div class="tab active" onclick="showTab('overview')">Overview</div>
-                <div class="tab" onclick="showTab('heatmaps')">Heatmaps</div>
-                <div class="tab" onclick="showTab('timeseries')">Time Series</div>
-                <div class="tab" onclick="showTab('statistics')">Statistics</div>
-                <div class="tab" onclick="showTab('diffmaps')">Difference Maps</div>
+                <div class="tab active" onclick="showTab('overview', event)">Overview</div>
+                <div class="tab" onclick="showTab('heatmaps', event)">Heatmaps</div>
+                <div class="tab" onclick="showTab('timeseries', event)">Time Series</div>
+                <div class="tab" onclick="showTab('statistics', event)">Statistics</div>
+                <div class="tab" onclick="showTab('diffmaps', event)">Difference Maps</div>
             </div>
 
             <div id="tab-overview" class="tab-panel active">
@@ -498,7 +498,7 @@ DASHBOARD_HTML = """
                 <div class="channel-selector" id="heatmap-channel-selector"></div>
                 <div class="heatmap-container">
                     <canvas class="heatmap-canvas" id="heatmap-canvas" width="600" height="400"></canvas>
-                    <div class="colorbar" id="heatmap-colorbar"></div>
+                    <canvas class="colorbar" id="heatmap-colorbar" width="580" height="20"></canvas>
                     <div class="colorbar-labels" id="heatmap-colorbar-labels"></div>
                     <div class="heatmap-labels">
                         <span>Lat: 6.5°N</span>
@@ -591,7 +591,7 @@ DASHBOARD_HTML = """
                 </div>
                 <div class="diff-container">
                     <canvas class="heatmap-canvas" id="diff-canvas" width="600" height="400"></canvas>
-                    <div class="colorbar" id="diff-colorbar"></div>
+                    <canvas class="colorbar" id="diff-colorbar" width="580" height="20"></canvas>
                     <div class="colorbar-labels" id="diff-colorbar-labels"></div>
                 </div>
             </div>
@@ -645,21 +645,23 @@ DASHBOARD_HTML = """
             }
         }
 
-        function showTab(tabName) {
+        function showTab(tabName, e) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             document.getElementById('tab-' + tabName).classList.add('active');
-            event.target.classList.add('active');
+            if (e && e.target) e.target.classList.add('active');
 
-            if (tabName === 'heatmaps' && currentResults) {
-                const step = parseInt(document.getElementById('heatmap-step').value) || 0;
-                drawHeatmap(currentResults.rollout, currentHeatmapChannel, step);
-            } else if (tabName === 'timeseries' && currentResults) {
-                drawTimeSeries(currentResults.rollout, currentTimeseriesChannel, currentTimeseriesAgg);
-            } else if (tabName === 'statistics' && currentResults) {
-                drawStatistics(currentResults.rollout);
-            } else if (tabName === 'diffmaps' && allScenarioResults.baseline) {
-                drawDifferenceMap();
+            if (currentResults) {
+                if (tabName === 'heatmaps') {
+                    const step = parseInt(document.getElementById('heatmap-step').value) || 0;
+                    drawHeatmap(currentResults.rollout, currentHeatmapChannel, step);
+                } else if (tabName === 'timeseries') {
+                    drawTimeSeries(currentResults.rollout, currentTimeseriesChannel, currentTimeseriesAgg);
+                } else if (tabName === 'statistics') {
+                    drawStatistics(currentResults.rollout);
+                } else if (tabName === 'diffmaps' && allScenarioResults.none) {
+                    drawDifferenceMap();
+                }
             }
         }
 
@@ -700,7 +702,7 @@ DASHBOARD_HTML = """
 
                 // Build perturbation
                 let perturbation = null;
-                const pertType = document.getElementById('pert-type').value;
+                const pertType = document.getElementById('pert_type').value;
                 if (pertType !== 'none') {
                     const res = await fetch('/api/perturbation', {
                         method: 'POST',
@@ -747,8 +749,8 @@ DASHBOARD_HTML = """
             }
         }
 
-        async function runAllScenarios() {
-            const btn = event.target;
+        async function runAllScenarios(e) {
+            const btn = e ? e.target : document.querySelector('.btn-secondary');
             btn.disabled = true;
             btn.textContent = 'Running All Scenarios...';
 
@@ -1101,6 +1103,9 @@ DASHBOARD_HTML = """
 
         function drawTimeSeries(rollout, channelIdx, aggType) {
             const canvas = document.getElementById('timeseries-canvas');
+            if (!canvas) return;
+            canvas.width = canvas.parentElement ? (canvas.parentElement.clientWidth || 800) : 800;
+            canvas.height = 250;
             const ctx = canvas.getContext('2d');
             const nSteps = rollout.length;
             const nLat = rollout[0][0].length;
